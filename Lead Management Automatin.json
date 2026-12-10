@@ -1,0 +1,445 @@
+{
+  "name": "Lead Management Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -432,
+        -80
+      ],
+      "id": "0ca9ba60-7d08-443a-9efb-3a60bd2b3704",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Lead Management System"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Edit Fields').first().json.Name }}",
+            "Email": "=\t{{ $('Edit Fields').first().json.email }}",
+            "Phone": "=\t{{ $('Edit Fields').first().json.phone }}",
+            "Company": "=\t{{ $('Edit Fields').first().json.company }}",
+            "Source": "=\t{{ $('Edit Fields').first().json.source }}",
+            "Created_at": "={{ $('Edit Fields').first().json.created_at }}",
+            "Lead Priority": "=\t{{ JSON.parse($json.content.parts[0].text).lead_priority }}",
+            "Buying Intent": "=\t{{ JSON.parse($json.content.parts[0].text).buying_intent }}",
+            "Lead Score": "={{ JSON.parse($json.content.parts[0].text).lead_score }}",
+            "Lead Summary": "=\t{{ JSON.parse($json.content.parts[0].text).lead_summary }}",
+            "Recommended Action": "=\t{{ JSON.parse($json.content.parts[0].text).recommended_action }}",
+            "Follow-up Timeframe": "=\t{{ JSON.parse($json.content.parts[0].text).follow_up_timeframe }}",
+            "AI Suggested Email": "={{ JSON.parse($json.content.parts[0].text).suggested_email.body }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created_at",
+              "displayName": "Created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Priority",
+              "displayName": "Lead Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Buying Intent",
+              "displayName": "Buying Intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Summary",
+              "displayName": "Lead Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recommended Action",
+              "displayName": "Recommended Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Follow-up Timeframe",
+              "displayName": "Follow-up Timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "AI Suggested Email",
+              "displayName": "AI Suggested Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        16
+      ],
+      "id": "554f695e-236d-4d4b-8b48-77d69ad12a75",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "77e70216-d0d7-48b2-a59f-723632f0f459",
+              "name": "Name",
+              "value": "={{ String($json.body.name ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "739fcbb0-0886-44b0-bb4e-2d1fa570325e",
+              "name": "email",
+              "value": "={{ String($json.body.email ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "d675a285-5174-449d-806c-af6296fe7f4e",
+              "name": "phone",
+              "value": "={{ String($json.body.phone ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "6e6e3568-8d50-4c85-aaee-0107dfb82163",
+              "name": "company",
+              "value": "={{ String($json.body.company ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ea30a4ff-0244-4d14-abc3-eed30ae4dd3d",
+              "name": "source",
+              "value": "={{ String($json.body.source ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "613ec9b3-cbec-4ae6-ba6e-0a9cd6927354",
+              "name": "created_at",
+              "value": "=\t{{ $now.toFormat('dd-MM-yyyy HH:mm:ss') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -224,
+        -80
+      ],
+      "id": "32763be7-7e49-4124-9716-4735fa3994cb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "58c9b5b3-5148-4ac1-88df-2ce44ad25119",
+              "leftValue": "={{ !!$json.Email }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        -80
+      ],
+      "id": "d21d9d94-dd24-48d8-a06a-5af8ab677518",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Lead Management System"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "=\t{{ $('Edit Fields').first().json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        -80
+      ],
+      "id": "099d13b5-129d-4c4a-ad4d-f9ae9c110f0d",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "sendTo": "REPLACE_WITH_NOTIFICATION_EMAIL",
+        "subject": "=New {{ JSON.parse($('Message a model').first().json.content.parts[0].text).lead_priority }} Lead - {{ $('Edit Fields').first().json.Name }}",
+        "message": "=\n<h2>🚀 New Lead Received</h2>\n<p>A new lead has entered your sales pipeline.</p>\n\n<h3>👤 Lead Information</h3>\n<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n<tr><td><b>Name</b></td><td>{{ $('Edit Fields').first().json.Name }}</td></tr>\n<tr><td><b>Email</b></td><td>{{ $('Edit Fields').first().json.email }}</td></tr>\n<tr><td><b>Phone</b></td><td>{{ $('Edit Fields').first().json.phone }}</td></tr>\n<tr><td><b>Company</b></td><td>{{ $('Edit Fields').first().json.company }}</td></tr>\n<tr><td><b>Source</b></td><td>{{ $('Edit Fields').first().json.source }}</td></tr>\n<tr><td><b>Date</b></td><td>{{ $('Edit Fields').first().json.created_at }}</td></tr>\n</table>\n\n<h3>🤖 AI Sales Intelligence</h3>\n<p><b>Priority:</b> {{ JSON.parse($('Message a model').first().json.content.parts[0].text).lead_priority }}</p>\n<p><b>Buying Intent:</b> {{ JSON.parse($('Message a model').first().json.content.parts[0].text).buying_intent }}</p>\n<p><b>Lead Score:</b> {{ JSON.parse($('Message a model').first().json.content.parts[0].text).lead_score }}/100</p>\n\n<h3>📊 Lead Summary</h3>\n<p>{{ JSON.parse($('Message a model').first().json.content.parts[0].text).lead_summary }}</p>\n\n<h3>🎯 Recommended Action</h3>\n<p>{{ JSON.parse($('Message a model').first().json.content.parts[0].text).recommended_action }}</p>\n\n<p><b>Follow-up:</b> {{ JSON.parse($('Message a model').first().json.content.parts[0].text).follow_up_timeframe }}</p>\n\n<h3>✉️ AI-Generated Email Draft</h3>\n<p><b>Subject:</b> {{ JSON.parse($('Message a model').first().json.content.parts[0].text).suggested_email.subject }}</p>\n<div>{{ JSON.parse($('Message a model').first().json.content.parts[0].text).suggested_email.body }}</div>\n\n<hr>\n<p><i>Automatically generated by your AI Lead Management System.</i></p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        16
+      ],
+      "id": "f6250434-3162-4ff4-b341-c7c7754701a9",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.5-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a senior B2B Sales Intelligence Analyst working inside an automated lead management system.\n\nYour job is to evaluate incoming leads objectively and help a sales team decide which prospects deserve attention first.\n\n## INCOMING LEAD\n\nName: {{ $node[\"Edit Fields\"].json[\"name\"] }}\nEmail: {{ $('Edit Fields').first().json.email }}\nPhone: {{ $('Edit Fields').first().json.phone }}\nCompany: {{ $('Edit Fields').first().json.company }}\nSource: {{ $('Edit Fields').first().json.source }}\n\n## ANALYSIS INSTRUCTIONS\n\nEvaluate the lead using the available information.\n\n1. Assess buying intent:\n- High: Clear evidence of a purchase inquiry, pricing request, demo request, or immediate business need.\n- Medium: Some indication of interest, but no clear buying action.\n- Low: Little evidence of interest.\n- Unknown: Insufficient information to determine intent.\n\n2. Assign lead priority:\n- Hot: Strong evidence of buying intent and a relevant business opportunity.\n- Warm: Some promising indicators, but further qualification is needed.\n- Cold: No meaningful buying signals or weak business relevance.\n\n3. Calculate a lead score from 0 to 100 using:\n- Buying intent: 0–40 points.\n- Business relevance: 0–25 points.\n- Engagement potential: 0–20 points.\n- Data completeness: 0–15 points.\n\nDo not award high buying-intent points simply because contact information is available. A name, email address, or phone number does not prove purchase intent.\n\n4. Identify positive signals and missing information.\n\n5. Recommend a specific next action for the sales team.\n\n6. Suggest a realistic follow-up timeframe.\n\n7. Draft a professional, concise, personalized first-contact email. Do not claim the lead requested a demo, pricing, or other service unless the available information confirms it.\n\n## IMPORTANT RULES\n\n- Never invent facts about the lead or company.\n- Clearly distinguish observed facts from assumptions.\n- If information is insufficient, say so.\n- Keep the assessment concise and useful.\n- Return valid JSON only.\n- Do not include Markdown formatting or code fences.\n\n## REQUIRED JSON OUTPUT\n\n{\n  \"lead_priority\": \"Hot, Warm, or Cold\",\n  \"buying_intent\": \"High, Medium, Low, or Unknown\",\n  \"lead_score\": 0,\n  \"lead_summary\": \"Concise assessment of the lead\",\n  \"positive_signals\": [],\n  \"missing_information\": [],\n  \"recommended_action\": \"Specific next step\",\n  \"follow_up_timeframe\": \"Suggested timeframe\",\n  \"reasoning\": \"Evidence supporting the assessment\",\n  \"suggested_email\": {\n    \"subject\": \"Professional email subject\",\n    \"body\": \"Complete personalized email\"\n  }\n}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        16
+      ],
+      "id": "8f9a52d9-d616-408b-9544-4b9c3b27e3eb",
+      "name": "Message a model"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bf991a7b-1ffd-404c-a030-35a385c953ed",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
